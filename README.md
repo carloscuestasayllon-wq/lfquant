@@ -1,0 +1,36 @@
+# LFQuant — Lateral Flow Image Quantification
+
+**Version:** 0.1.1 (research prototype; not analytically validated)
+
+LFQuant is a dependency-free browser tool for quantifying lateral-flow strip images from pixel data. It supports colorimetric and other dark-on-light readouts, including test (T) and control (C) bands. It was designed with AI-assisted software development; its measurements use deterministic code, not generative AI estimates.
+
+**Current public demo:** https://lfquant.breezyhen65536.chatgpt.site
+
+## Quick start
+Open `index.html` in a recent browser or serve these files from a static web host. No API key, account, external JavaScript, or build step is needed. The clipboard action may require HTTPS; a text-file fallback is included. English is the default language; Spanish is optional.
+
+1. Upload a PNG, JPEG or WebP of one or more strips (up to 25 megapixels per image).
+2. Add one sample per strip. Record concentration, units and replicate identifier as appropriate.
+3. Draw T and C regions at their expected positions, including invisible bands. Alternatively draw the strip region, choose flow direction, request suggested T/C positions and inspect or adjust them manually.
+4. Use the zoom buttons or slider to magnify the image up to 800% of its fitted size. Pan or scroll to navigate; select a line/background tool to draw again. ROI coordinates and measurements always reference the original image resolution. Fit restores the full image.
+5. Draw local background regions or inspect the suggested adjacent regions. Use consistent region geometry and acquisition settings.
+6. Select grayscale or a fixed RGB channel, and integrated intensity (default) or mean. Record the choice.
+7. Review QC flags, export measurements, replicate summary and methodological details as XLSX or CSV, and retain annotated images and JSON audit data with the original photographs.
+
+## Measurement model
+For a dark-on-light band, inverted intensity is I = 255 - G, where G is round(0.299R + 0.587G + 0.114B), or one selected RGB channel. With a local area-weighted background mean B, the corrected mean is mean(I_ROI) - B, and the integrated signal is N times this mean (N is the number of pixels in the ROI). Negative signals are retained.
+
+The software reports T, C, T+C and T/C. The ratio is omitted for overlapping or missing regions and when the corrected mean for C is at or below the user-specified threshold (default 1 a.u., provisional). Integrated values depend on area, resolution, brightness and acquisition settings. The suggested line detector is heuristic, and does not reliably identify faint, absent or irregular bands without review. The sums and ratios do not by themselves establish nanoparticle functionalization, analyte concentrations or binding activity. For identical sequential streptavidin capture lines, T+C can be evaluated experimentally as a proxy for cumulative retained signal, while T and T/C provide distinct readouts.
+
+## Reproducibility and validation
+Run `node test.mjs` to check a synthetic known-pixel example: T=800, C=400, T+C=1200 and T/C=2. This tests deterministic calculation and workbook generation, not analytical performance. The interface contains a clearly labelled artificial demonstration, not experimental data.
+
+Before citing analytical performance: compare paired matched ROIs and intensity settings against ImageJ/Fiji; include blanks, weak and saturated signals, different devices and lighting, independent conjugation batches, technical replicates and interoperator ROI placement. Report precision and agreement (e.g. Deming regression and Bland–Altman analysis), calibrated range and limitations. Assess the suitability of all three readouts separately.
+
+## Data handling
+Images are decoded and processed locally in browser memory. LFQuant does not transmit uploaded images or measurements to a server. Sessions are not saved across refreshes. JSON audit files contain filenames, ROI coordinates, settings, and measurements; they do not contain the original images. Retain the source images independently. Do not mix synthetic and experimental samples under the same group in a formal analysis.
+
+## Citation and release
+See `CITATION.cff` and `.zenodo.json` for proposed citation metadata. Confirm software contributors and rights before a formal archival release, and replace the DOI field only after a real DOI is issued. Suggested release tag: `v0.1.1`.
+
+Research use only; not for diagnostic or clinical decisions.
