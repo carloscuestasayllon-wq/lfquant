@@ -1,6 +1,6 @@
 # LFQuant — Lateral Flow Image Quantification
 
-**Version:** 0.1.2 (research prototype; not analytically validated)
+**Version:** 0.1.3 (research prototype; not analytically validated)
 
 LFQuant is a dependency-free browser tool for quantifying lateral-flow strip images from pixel data. It supports colorimetric and other dark-on-light readouts, including test (T) and control (C) bands. It was designed with AI-assisted software development; its measurements use deterministic code, not generative AI estimates.
 
@@ -10,12 +10,13 @@ LFQuant is a dependency-free browser tool for quantifying lateral-flow strip ima
 Open `index.html` in a recent browser or serve these files from a static web host. No API key, account, external JavaScript, or build step is needed. The clipboard action may require HTTPS; a text-file fallback is included. English is the default language; Spanish is optional.
 
 1. Upload a PNG, JPEG or WebP of one or more strips (up to 25 megapixels per image).
-2. Add one sample per strip. Record concentration, units and replicate identifier as appropriate.
+2. Select the first strip; record its group, concentration, units and replicate identifier as appropriate.
 3. Draw T and C regions at their expected positions, including invisible bands. Alternatively draw the strip region, choose flow direction, request suggested T/C positions and inspect or adjust them manually.
 4. Use the zoom buttons or slider to magnify the image up to 800% of its fitted size. Pan or scroll to navigate; select a line/background tool to draw again. ROI coordinates and measurements always reference the original image resolution. Fit restores the full image.
-5. Draw local background regions or inspect the suggested adjacent regions. Use consistent region geometry and acquisition settings.
+5. Automatic background outlines appear only when both T and C are marked. They can be hidden or overridden by manually drawn regions. Use consistent region geometry and acquisition settings. Undo reverses the last ROI change.
 6. Select grayscale or a fixed RGB channel, and integrated intensity (default) or mean. Record the choice.
-7. Review QC flags, export measurements, replicate summary and methodological details as XLSX or CSV, and retain annotated images and JSON audit data with the original photographs.
+7. Choose Save strip or Save & next to confirm the regions and move to the next strip. Saved regions are locked until Edit strip is selected. Repeat for each strip.
+8. Choose Analyze saved strips to review the saved measurements and QC flags. Export measurements as XLSX or CSV and the full-resolution annotated image showing the saved regions. Save session creates a local JSON file with images, settings and regions, which can be reopened later.
 
 ## Measurement model
 For a dark-on-light band, inverted intensity is I = 255 - G, where G is round(0.299R + 0.587G + 0.114B), or one selected RGB channel. With a local area-weighted background mean B, the corrected mean is mean(I_ROI) - B, and the integrated signal is N times this mean (N is the number of pixels in the ROI). Negative signals are retained.
@@ -28,14 +29,14 @@ Run `node test.mjs` to check a synthetic known-pixel example: T=800, C=400, T+C=
 Before citing analytical performance: compare paired matched ROIs and intensity settings against ImageJ/Fiji; include blanks, weak and saturated signals, different devices and lighting, independent conjugation batches, technical replicates and interoperator ROI placement. Report precision and agreement (e.g. Deming regression and Bland–Altman analysis), calibrated range and limitations. Assess the suitability of all three readouts separately.
 
 ## Data handling
-Images are decoded and processed locally in browser memory. LFQuant does not transmit uploaded images or measurements to a server. Sessions are not saved across refreshes. JSON audit files contain filenames, ROI coordinates, settings, and measurements; they do not contain the original images. Retain the source images independently. Do not mix synthetic and experimental samples under the same group in a formal analysis.
+Images are decoded and processed locally in browser memory. LFQuant does not transmit uploaded images or measurements to a server. Sessions are not automatically saved across refreshes. Save session downloads an explicit local JSON file containing decoded images encoded as PNG, ROI coordinates and analysis settings; Open session restores it. Session files contain experimental images, so store them securely. Audit JSON files contain filenames, ROI coordinates, settings, and measurements but do not contain the original images. Retain the original source images independently; session PNGs are not byte-identical copies of the input files. Do not mix synthetic and experimental samples under the same group in a formal analysis.
 
 ## Citation and release
-See `CITATION.cff` and `.zenodo.json` for proposed citation metadata. Confirm software contributors and rights before a formal archival release, and replace the DOI field only after a real DOI is issued. Suggested release tag: `v0.1.2`.
+See `CITATION.cff` and `.zenodo.json` for proposed citation metadata. Confirm software contributors and rights before a formal archival release, and replace the DOI field only after a real DOI is issued. Suggested release tag: `v0.1.3`.
 
 Research use only; not for diagnostic or clinical decisions.
 
-## Analysis and export for GraphPad Prism (v0.1.2)
+## Analysis and export for GraphPad Prism (v0.1.3)
 Assign the same sample/group name and unit to all strips in an experimental series, with the nominal concentration and the replicate identifier set for each strip. Select a series and the signal T, C, T+C or T/C. Synthetic and experimental images are handled separately by this exporter.
 
 * **Column table (.txt):** tab-delimited, one concentration per column, individual replicate values in rows. Import into a Prism Column data table for bar/individual-value graphs and sample SD.
@@ -43,4 +44,4 @@ Assign the same sample/group name and unit to all strips in an experimental seri
 * **Preview columns:** individual values and means ± sample SD; SD is unavailable when n=1.
 * **Preview 4PL fit:** unweighted least-squares fit to the individual replicate observations, with 4 parameters; no confidence intervals or automated concentration inference. At fixed EC50 and Hill magnitude, the asymptotes are estimated by linear least squares, then a coarse grid and bounded pattern search choose EC50 and Hill. Hill magnitude is restricted to [0.05, 30]; log EC50 search bounds extend two observed log spans beyond the positive range. X=0 is treated as the low-concentration asymptote and displayed separately from the logarithmic positive-X axis. Increasing and decreasing response curves are supported. Minimum 5 distinct concentrations and 4 positive levels. QC warnings remain included, so inspect flags before fitting. Missing/invalid regions and nonnumeric/negative concentrations are not included. Ratio requires C corrected mean above the threshold. Compare against Prism with the same model, unweighted individual observations and matching exclusions; this illustrative implementation is not validated against Prism and must not be used to establish clinical or analytical performance.
 
-The tests cover exact synthetic increasing and decreasing 4PL curves and the arrangements of tabular data, not agreement with Prism or experimental performance. The web application does not open or control GraphPad Prism directly. Use Prism's File > Import on the exported text table. 
+The tests cover exact synthetic increasing and decreasing 4PL curves and the arrangements of tabular data, not agreement with Prism or experimental performance. Tests also cover ROI undo, saved-only analysis, saving and duplicate-selection protection. The web application does not open or control GraphPad Prism directly. Use Prism's File > Import on the exported text table. 
