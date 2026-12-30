@@ -1,6 +1,6 @@
 # LFQuant — Lateral Flow Image Quantification
 
-**Version:** 0.1.1 (research prototype; not analytically validated)
+**Version:** 0.1.2 (research prototype; not analytically validated)
 
 LFQuant is a dependency-free browser tool for quantifying lateral-flow strip images from pixel data. It supports colorimetric and other dark-on-light readouts, including test (T) and control (C) bands. It was designed with AI-assisted software development; its measurements use deterministic code, not generative AI estimates.
 
@@ -31,6 +31,16 @@ Before citing analytical performance: compare paired matched ROIs and intensity 
 Images are decoded and processed locally in browser memory. LFQuant does not transmit uploaded images or measurements to a server. Sessions are not saved across refreshes. JSON audit files contain filenames, ROI coordinates, settings, and measurements; they do not contain the original images. Retain the source images independently. Do not mix synthetic and experimental samples under the same group in a formal analysis.
 
 ## Citation and release
-See `CITATION.cff` and `.zenodo.json` for proposed citation metadata. Confirm software contributors and rights before a formal archival release, and replace the DOI field only after a real DOI is issued. Suggested release tag: `v0.1.1`.
+See `CITATION.cff` and `.zenodo.json` for proposed citation metadata. Confirm software contributors and rights before a formal archival release, and replace the DOI field only after a real DOI is issued. Suggested release tag: `v0.1.2`.
 
 Research use only; not for diagnostic or clinical decisions.
+
+## Analysis and export for GraphPad Prism (v0.1.2)
+Assign the same sample/group name and unit to all strips in an experimental series, with the nominal concentration and the replicate identifier set for each strip. Select a series and the signal T, C, T+C or T/C. Synthetic and experimental images are handled separately by this exporter.
+
+* **Column table (.txt):** tab-delimited, one concentration per column, individual replicate values in rows. Import into a Prism Column data table for bar/individual-value graphs and sample SD.
+* **XY table (.txt):** tab-delimited, untransformed numeric concentrations in X, individual observations in Y subcolumns. Create an XY table in Prism with sufficient replicate subcolumns and import or paste the numeric rows (skip the header row if needed). In Prism select nonlinear regression, concentration vs response, variable slope (4PL), choosing increasing/decreasing as appropriate. Do not select log(concentration) vs response without transforming X first. Use a linear concentration model with an appropriate treatment of zero.
+* **Preview columns:** individual values and means ± sample SD; SD is unavailable when n=1.
+* **Preview 4PL fit:** unweighted least-squares fit to the individual replicate observations, with 4 parameters; no confidence intervals or automated concentration inference. At fixed EC50 and Hill magnitude, the asymptotes are estimated by linear least squares, then a coarse grid and bounded pattern search choose EC50 and Hill. Hill magnitude is restricted to [0.05, 30]; log EC50 search bounds extend two observed log spans beyond the positive range. X=0 is treated as the low-concentration asymptote and displayed separately from the logarithmic positive-X axis. Increasing and decreasing response curves are supported. Minimum 5 distinct concentrations and 4 positive levels. QC warnings remain included, so inspect flags before fitting. Missing/invalid regions and nonnumeric/negative concentrations are not included. Ratio requires C corrected mean above the threshold. Compare against Prism with the same model, unweighted individual observations and matching exclusions; this illustrative implementation is not validated against Prism and must not be used to establish clinical or analytical performance.
+
+The tests cover exact synthetic increasing and decreasing 4PL curves and the arrangements of tabular data, not agreement with Prism or experimental performance. The web application does not open or control GraphPad Prism directly. Use Prism's File > Import on the exported text table. 
