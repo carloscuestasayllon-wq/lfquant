@@ -1144,5 +1144,275 @@ const LFQ_TRANSLATIONS = {
     "it": "Rimuovere l'immagine selezionata e le sue strisce salvate?",
     "fr": "Supprimer l'image sélectionnée et ses bandelettes enregistrées ?",
     "zh": "删除所选图像及其已保存试纸条？"
+  },
+  "Use as blank": {
+    "pt": "Usar como branco",
+    "it": "Usa come bianco",
+    "fr": "Utiliser comme blanc",
+    "zh": "设为零浓度空白"
+  },
+  "Move ROIs": {
+    "pt": "Mover ROI",
+    "it": "Sposta ROI",
+    "fr": "Déplacer les ROI",
+    "zh": "移动选区"
+  },
+  "Save all strips": {
+    "pt": "Guardar todas as tiras",
+    "it": "Salva tutte le strisce",
+    "fr": "Enregistrer toutes les bandelettes",
+    "zh": "保存所有试纸条"
+  },
+  "Lock T/C size": {
+    "pt": "Fixar tamanho T/C",
+    "it": "Blocca dimensioni T/C",
+    "fr": "Verrouiller la taille T/C",
+    "zh": "锁定 T/C 尺寸"
+  },
+  "Batch ROI selection": {
+    "pt": "Seleção múltipla de ROI",
+    "it": "Selezione multipla delle ROI",
+    "fr": "Sélection multiple des ROI",
+    "zh": "批量选择选区"
+  },
+  "Mark T and C on the first strip. Enter the number of strips (including the first), then click the center of T on the last strip. Review and move each region before saving.": {
+    "pt": "Marque T e C na primeira tira. Indique o número de tiras (incluindo a primeira), depois clique no centro de T na última tira. Reveja e mova cada região antes de guardar.",
+    "it": "Segna T e C sulla prima striscia. Inserisci il numero di strisce (inclusa la prima), poi clicca al centro di T sull'ultima. Controlla e sposta le regioni prima di salvare.",
+    "fr": "Marquez T et C sur la première bandelette. Indiquez le nombre de bandelettes, puis cliquez au centre de T sur la dernière. Vérifiez et déplacez chaque région avant d'enregistrer.",
+    "zh": "在第一条试纸条上标记 T 和 C。输入试纸条总数（包括第一条），然后点击最后一条的 T 中心。保存前检查并移动各选区。"
+  },
+  "Number of strips": {
+    "pt": "Número de tiras",
+    "it": "Numero di strisce",
+    "fr": "Nombre de bandelettes",
+    "zh": "试纸条数量"
+  },
+  "Place all ROIs": {
+    "pt": "Colocar todas as ROI",
+    "it": "Posiziona tutte le ROI",
+    "fr": "Placer toutes les ROI",
+    "zh": "放置所有选区"
+  },
+  "Cancel placement": {
+    "pt": "Cancelar colocação",
+    "it": "Annulla posizionamento",
+    "fr": "Annuler le placement",
+    "zh": "取消放置"
+  },
+  "Undo batch": {
+    "pt": "Desfazer lote",
+    "it": "Annulla gruppo",
+    "fr": "Annuler le lot",
+    "zh": "撤销批量操作"
+  },
+  "Save ROI template": {
+    "pt": "Guardar modelo ROI",
+    "it": "Salva modello ROI",
+    "fr": "Enregistrer le modèle ROI",
+    "zh": "保存选区模板"
+  },
+  "Load ROI template": {
+    "pt": "Carregar modelo ROI",
+    "it": "Carica modello ROI",
+    "fr": "Charger le modèle ROI",
+    "zh": "载入选区模板"
+  },
+  "Subtract blank (T, C, T+C)": {
+    "pt": "Subtrair branco (T, C, T+C)",
+    "it": "Sottrai bianco (T, C, T+C)",
+    "fr": "Soustraire le blanc (T, C, T+C)",
+    "zh": "扣除空白（T、C、T+C）"
+  },
+  "Export SVG": {
+    "pt": "Exportar SVG",
+    "it": "Esporta SVG",
+    "fr": "Exporter SVG",
+    "zh": "导出 SVG"
+  },
+  "Export PNG (3×)": {
+    "pt": "Exportar PNG (3×)",
+    "it": "Esporta PNG (3×)",
+    "fr": "Exporter PNG (3×)",
+    "zh": "导出 PNG（3 倍分辨率）"
+  },
+  "A background overlaps a band from another strip; review the regions.": {
+    "pt": "Um fundo sobrepõe-se a uma banda de outra tira; reveja as regiões.",
+    "it": "Uno sfondo si sovrappone alla banda di un'altra striscia; verifica le regioni.",
+    "fr": "Un fond chevauche une bande d'une autre bandelette ; vérifiez les régions.",
+    "zh": "背景与另一条试纸条的条带重叠；检查选区。"
+  },
+  "One or more blank strips have QC warnings; review the blank.": {
+    "pt": "Uma ou mais tiras branco têm avisos QC; reveja os brancos.",
+    "it": "Una o più strisce bianche hanno avvisi QC; verifica il bianco.",
+    "fr": "Un ou plusieurs blancs ont des alertes QC ; vérifiez le blanc.",
+    "zh": "一条或多条空白试纸条有质量警告；检查空白。"
+  },
+  "Only one valid blank is available for this group.": {
+    "pt": "Só há um branco válido para este grupo.",
+    "it": "È disponibile un solo bianco valido per questo gruppo.",
+    "fr": "Un seul blanc valide est disponible pour ce groupe.",
+    "zh": "此组只有一个有效空白。"
+  },
+  "A valid saved blank from the same group/unit is missing.": {
+    "pt": "Falta um branco válido guardado do mesmo grupo/unidade.",
+    "it": "Manca un bianco valido salvato dello stesso gruppo/unità.",
+    "fr": "Un blanc valide enregistré du même groupe/unité manque.",
+    "zh": "缺少同组同单位的已保存有效空白。"
+  },
+  "Blank": {
+    "pt": "Branco",
+    "it": "Bianco",
+    "fr": "Blanc",
+    "zh": "空白"
+  },
+  "This region cannot be moved to that position.": {
+    "pt": "Esta região não pode ser movida para essa posição.",
+    "it": "Questa regione non può essere spostata in quella posizione.",
+    "fr": "Cette région ne peut pas être déplacée à cet endroit.",
+    "zh": "无法将此选区移动到该位置。"
+  },
+  "ROI moved without resizing.": {
+    "pt": "ROI movida sem alterar tamanho.",
+    "it": "ROI spostata senza ridimensionare.",
+    "fr": "ROI déplacée sans changer sa taille.",
+    "zh": "选区已移动，尺寸不变。"
+  },
+  "The region is outside the image.": {
+    "pt": "A região está fora da imagem.",
+    "it": "La regione è fuori dall'immagine.",
+    "fr": "La région est hors de l'image.",
+    "zh": "选区超出图像范围。"
+  },
+  "Proposed regions overlap or extend outside the image. Check strip count and the last position.": {
+    "pt": "As regiões propostas sobrepõem-se ou saem da imagem. Reveja a contagem e a última posição.",
+    "it": "Le regioni proposte si sovrappongono o escono dall'immagine. Verifica numero e ultima posizione.",
+    "fr": "Les régions proposées se chevauchent ou sortent de l'image. Vérifiez le nombre et la dernière position.",
+    "zh": "建议选区重叠或超出图像。检查试纸条数量和最后位置。"
+  },
+  "ROIs placed. Drag the rectangles to adjust positions; then save all strips.": {
+    "pt": "ROI colocadas. Arraste os retângulos para ajustar as posições e guarde todas as tiras.",
+    "it": "ROI posizionate. Trascina i rettangoli per regolare le posizioni, poi salva tutte le strisce.",
+    "fr": "ROI placées. Glissez les rectangles pour ajuster les positions, puis enregistrez toutes les bandelettes.",
+    "zh": "已放置选区。拖动矩形调整位置，然后保存所有试纸条。"
+  },
+  "Remove the draft strips created by the last batch placement?": {
+    "pt": "Remover as tiras rascunho criadas na última seleção múltipla?",
+    "it": "Rimuovere le bozze create dall'ultimo posizionamento multiplo?",
+    "fr": "Supprimer les brouillons créés par le dernier placement multiple ?",
+    "zh": "删除上次批量放置创建的草稿试纸条？"
+  },
+  "No new strips saved. Review incomplete regions, backgrounds and overlaps.": {
+    "pt": "Nenhuma tira nova guardada. Reveja regiões incompletas, fundos e sobreposições.",
+    "it": "Nessuna nuova striscia salvata. Verifica regioni incomplete, sfondi e sovrapposizioni.",
+    "fr": "Aucune nouvelle bandelette enregistrée. Vérifiez régions incomplètes, fonds et chevauchements.",
+    "zh": "未保存新试纸条。检查不完整的选区、背景和重叠。"
+  },
+  "All marked strips have been saved.": {
+    "pt": "Todas as tiras marcadas foram guardadas.",
+    "it": "Tutte le strisce segnate sono state salvate.",
+    "fr": "Toutes les bandelettes marquées sont enregistrées.",
+    "zh": "所有已标记试纸条已保存。"
+  },
+  "Review the ROIs before saving a template.": {
+    "pt": "Reveja as ROI antes de guardar um modelo.",
+    "it": "Verifica le ROI prima di salvare un modello.",
+    "fr": "Vérifiez les ROI avant d'enregistrer un modèle.",
+    "zh": "保存模板前检查选区。"
+  },
+  "ROI template downloaded.": {
+    "pt": "Modelo ROI descarregado.",
+    "it": "Modello ROI scaricato.",
+    "fr": "Modèle ROI téléchargé.",
+    "zh": "选区模板已下载。"
+  },
+  "Load the template into an image with no marked regions.": {
+    "pt": "Carregue o modelo numa imagem sem regiões marcadas.",
+    "it": "Carica il modello in un'immagine senza regioni segnate.",
+    "fr": "Chargez le modèle dans une image sans régions marquées.",
+    "zh": "将模板载入没有标记选区的图像。"
+  },
+  "Template applied. Review and adjust all regions.": {
+    "pt": "Modelo aplicado. Reveja e ajuste todas as regiões.",
+    "it": "Modello applicato. Controlla e regola tutte le regioni.",
+    "fr": "Modèle appliqué. Vérifiez et ajustez toutes les régions.",
+    "zh": "模板已应用。检查并调整所有选区。"
+  },
+  "Invalid template or image dimensions do not match.": {
+    "pt": "Modelo inválido ou dimensões da imagem diferentes.",
+    "it": "Modello non valido o dimensioni dell'immagine diverse.",
+    "fr": "Modèle invalide ou dimensions de l'image incompatibles.",
+    "zh": "模板无效或图像尺寸不匹配。"
+  },
+  "Mark both lines and enter between 2 and 60 strips.": {
+    "pt": "Marque ambas as linhas e indique entre 2 e 60 tiras.",
+    "it": "Segna entrambe le linee e inserisci da 2 a 60 strisce.",
+    "fr": "Marquez les deux lignes et indiquez entre 2 et 60 bandelettes.",
+    "zh": "标记两条线并输入 2 至 60 条试纸条。"
+  },
+  "Click the center of T on the last strip.": {
+    "pt": "Clique no centro de T na última tira.",
+    "it": "Clicca al centro di T sull'ultima striscia.",
+    "fr": "Cliquez au centre de T sur la dernière bandelette.",
+    "zh": "点击最后一条试纸条的 T 中心。"
+  },
+  "Drag any unsaved ROI to move it without resizing.": {
+    "pt": "Arraste qualquer ROI não guardada para mover sem alterar o tamanho.",
+    "it": "Trascina qualsiasi ROI non salvata per spostarla senza ridimensionarla.",
+    "fr": "Glissez une ROI non enregistrée pour la déplacer sans changer sa taille.",
+    "zh": "拖动任何未保存选区，尺寸保持不变。"
+  },
+  "Select a region tool to draw.": {
+    "pt": "Selecione uma ferramenta de região para desenhar.",
+    "it": "Seleziona uno strumento regione per disegnare.",
+    "fr": "Sélectionnez un outil de région pour tracer.",
+    "zh": "选择区域工具绘制。"
+  },
+  "Mark line centers to reuse the size of the first region.": {
+    "pt": "Marque os centros das linhas para reutilizar o tamanho da primeira região.",
+    "it": "Segna i centri delle linee per riutilizzare le dimensioni della prima regione.",
+    "fr": "Marquez les centres des lignes pour réutiliser la taille de la première région.",
+    "zh": "标记条带中心以重复使用第一选区的尺寸。"
+  },
+  "Δ = signal − mean of saved blanks in the same group/unit. No blank: —. T/C unchanged.": {
+    "pt": "Δ = sinal − média dos brancos guardados do mesmo grupo/unidade. Sem branco: —. T/C não muda.",
+    "it": "Δ = segnale − media dei bianchi salvati dello stesso gruppo/unità. Senza bianco: —. T/C invariato.",
+    "fr": "Δ = signal − moyenne des blancs enregistrés du même groupe/unité. Sans blanc : —. T/C inchangé.",
+    "zh": "Δ = 信号 − 同组同单位已保存空白的平均值。无空白：—。T/C 不变。"
+  },
+  "Mark blank samples to enable correction.": {
+    "pt": "Marque amostras branco para ativar a correção.",
+    "it": "Segna i campioni bianchi per attivare la correzione.",
+    "fr": "Marquez les échantillons blancs pour activer la correction.",
+    "zh": "标记空白样本以启用校正。"
+  },
+  "Could not export the PNG plot. Use SVG.": {
+    "pt": "Não foi possível exportar o gráfico PNG. Use SVG.",
+    "it": "Impossibile esportare il grafico PNG. Usa SVG.",
+    "fr": "Impossible d'exporter le graphique PNG. Utilisez SVG.",
+    "zh": "无法导出 PNG 图表。请使用 SVG。"
+  },
+  "Batch selection and fixed sizes": {
+    "pt": "Seleção múltipla e tamanhos fixos",
+    "it": "Selezione multipla e dimensioni fisse",
+    "fr": "Sélection multiple et tailles fixes",
+    "zh": "批量选择与固定尺寸"
+  },
+  "Mark the first T and C, open Batch ROI selection, enter the strip count and click Place all ROIs. Click the center of T on the last strip. Drag the projected rectangles in Move ROIs mode, then Save all strips. Save an ROI template for images of the same dimensions.": {
+    "pt": "Marque T e C na primeira tira, abra Seleção múltipla de ROI, indique o número e clique em Colocar todas as ROI. Clique no centro de T da última tira. Arraste os retângulos em Mover ROI e guarde todas as tiras. Guarde um modelo ROI para imagens da mesma dimensão.",
+    "it": "Segna le prime T e C, apri Selezione multipla delle ROI, inserisci il numero di strisce e clicca Posiziona tutte le ROI. Clicca al centro di T sull'ultima. Trascina i rettangoli in modalità Sposta ROI, poi salva tutte le strisce. Salva un modello ROI per immagini delle stesse dimensioni.",
+    "fr": "Marquez les premiers T et C, ouvrez Sélection multiple des ROI, indiquez le nombre et cliquez sur Placer toutes les ROI. Cliquez au centre de T sur la dernière. Glissez les rectangles en mode Déplacer les ROI, puis enregistrez toutes les bandelettes. Enregistrez un modèle pour les images de mêmes dimensions.",
+    "zh": "标记第一条的 T 和 C，打开批量选择选区，输入数量并点击放置所有选区。点击最后一条的 T 中心。在移动选区模式下拖动矩形，然后保存所有试纸条。保存模板供相同尺寸图像使用。"
+  },
+  "Optional: mark blank strips and enable Subtract blank to obtain ΔT, ΔC and Δ(T+C). T/C remains unchanged. Export plots as SVG or high-resolution PNG.": {
+    "pt": "Opcional: marque as tiras branco e ative Subtrair branco para obter ΔT, ΔC e Δ(T+C). T/C não muda. Exporte gráficos SVG ou PNG de alta resolução.",
+    "it": "Facoltativo: segna le strisce bianche e attiva Sottrai bianco per ottenere ΔT, ΔC e Δ(T+C). T/C invariato. Esporta grafici SVG o PNG ad alta risoluzione.",
+    "fr": "Facultatif : marquez les blancs et activez Soustraire le blanc pour obtenir ΔT, ΔC et Δ(T+C). T/C inchangé. Exportez en SVG ou PNG haute résolution.",
+    "zh": "可选：标记空白试纸条并启用扣除空白，获得 ΔT、ΔC 和 Δ(T+C)。T/C 不变。导出 SVG 或高分辨率 PNG 图表。"
+  },
+  "Batch ROI example": {
+    "pt": "Exemplo de seleção múltipla de ROI",
+    "it": "Esempio di selezione multipla ROI",
+    "fr": "Exemple de sélection multiple des ROI",
+    "zh": "批量选区示例"
   }
 };

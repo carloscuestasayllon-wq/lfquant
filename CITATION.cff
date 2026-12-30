@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: "Cuestas Ayllón"
     given-names: "Carlos"
-version: 0.1.5
+version: 0.1.6
 url: "https://lfquant.breezyhen65536.chatgpt.site"
 license: MIT
 keywords:
