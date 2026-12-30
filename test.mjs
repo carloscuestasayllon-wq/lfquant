@@ -1,6 +1,6 @@
 import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
 const els=new Map();const doc={getElementById(id){if(!els.has(id))els.set(id,{value:({channel:'gray',stat:'integrated',threshold:'1'}[id]??'')});return els.get(id)},querySelectorAll(){return[]}};
-let source=fs.readFileSync(new URL('./app.js',import.meta.url),'utf8').replace(/applyLanguage\(\);\s*$/,'');let c=vm.createContext({document:doc,TextEncoder,Blob,console});vm.runInContext(source,c);
+let source=fs.readFileSync(new URL('./app.js',import.meta.url),'utf8').replace(/applyLanguage\(\);\s*$/,'');let c=vm.createContext({document:doc,TextEncoder,Blob,console});vm.runInContext(fs.readFileSync(new URL('./translations.js',import.meta.url),'utf8'),c);vm.runInContext(source,c);
 vm.runInContext(`let d=new Uint8ClampedArray(10*12*4);for(let y=0;y<12;y++)for(let x=0;x<10;x++){let v=y===3?150:y===8?200:250;let p=(y*10+x)*4;d.set([v,v,v,255],p)}let sample0={id:1,saved:true,name:'Test',conc:'10',unit:'a.u.',note:'R1',flow:'down',rois:{T:{x:1,y:3,w:8,h:1},C:{x:1,y:8,w:8,h:1},BT:{x:1,y:1,w:8,h:1},BC:{x:1,y:10,w:8,h:1}}};let image0={name:'Reference',demo:true,w:10,h:12,data:d,samples:[sample0]};images=[image0]`,c);
 let m=vm.runInContext('measure(image0,sample0)',c);assert.equal(m.T.signal,800);assert.equal(m.C.signal,400);assert.equal(m.sum,1200);assert.equal(m.ratio,2);console.log('Known-pixel calculation: T=800, C=400, T+C=1200, T/C=2');
 let blob=vm.runInContext('buildWorkbook()',c);fs.writeFileSync('/tmp/lfquant-test.xlsx',Buffer.from(await blob.arrayBuffer()));console.log('XLSX bytes',blob.size);
@@ -19,3 +19,10 @@ console.log('4PL increasing and decreasing exact synthetic curves; Prism XY and 
 const savedWorkflow=vm.runInContext(`(()=>{let s=sample0;s.saved=false;mode='C';rememberROI(s);s.rois.C={x:1,y:7,w:8,h:1};const restored=restoreROI(s);const back=s.rois.C.y;const before=allRows().length;const saved=setStripSaved(image0,s);const after=allRows().length;const s2={...s,id:2,saved:false,rois:JSON.parse(JSON.stringify(s.rois))};image0.samples.push(s2);return{restored,back,before,saved,after,duplicate:saveCheck(image0,s2)}})()`,c);
 assert.equal(JSON.stringify(savedWorkflow),JSON.stringify({restored:true,back:8,before:0,saved:true,after:1,duplicate:'duplicate'}));
 console.log('ROI undo, explicit save, saved-only analysis and duplicate selection protection verified');
+
+for(const language of ['pt','it','fr','zh']){
+  const values=vm.runInContext(`lang=${JSON.stringify(language)};({label:L('Instrucciones','Instructions'), count:LT('{0} en esta imagen · {1} total','{0} saved in this image · {1} total',2,5)})`,c);
+  if(language!=='fr')assert.notEqual(values.label,'Instructions');
+  assert.ok(values.count.includes('2')&&values.count.includes('5')&&!values.count.includes('{'));
+}
+console.log('Language dictionary and dynamic translated counts verified');

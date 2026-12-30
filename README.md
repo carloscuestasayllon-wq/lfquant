@@ -1,13 +1,15 @@
 # LFQuant — Lateral Flow Image Quantification
 
-**Version:** 0.1.3 (research prototype; not analytically validated)
+**Version:** 0.1.5 (research prototype; not analytically validated)
+ 
+The results table uses centered headings and values; missing concentrations are shown as a dash.
 
 LFQuant is a dependency-free browser tool for quantifying lateral-flow strip images from pixel data. It supports colorimetric and other dark-on-light readouts, including test (T) and control (C) bands. It was designed with AI-assisted software development; its measurements use deterministic code, not generative AI estimates.
 
 **Current public demo:** https://lfquant.breezyhen65536.chatgpt.site
 
 ## Quick start
-Open `index.html` in a recent browser or serve these files from a static web host. No API key, account, external JavaScript, or build step is needed. The clipboard action may require HTTPS; a text-file fallback is included. English is the default language; Spanish is optional.
+Open `index.html` in a recent browser or serve these files from a static web host. No API key, account, external JavaScript, or build step is needed. The clipboard action may require HTTPS; a text-file fallback is included. English is the default language; Spanish, Portuguese, Italian, French and Simplified Chinese are available from the language selector. The Instructions dialog contains a dismissible four-step illustrated guide. Individual images can be removed with the × button, with a confirmation before removing saved strips.
 
 1. Upload a PNG, JPEG or WebP of one or more strips (up to 25 megapixels per image).
 2. Select the first strip; record its group, concentration, units and replicate identifier as appropriate.
@@ -24,7 +26,7 @@ For a dark-on-light band, inverted intensity is I = 255 - G, where G is round(0.
 The software reports T, C, T+C and T/C. The ratio is omitted for overlapping or missing regions and when the corrected mean for C is at or below the user-specified threshold (default 1 a.u., provisional). Integrated values depend on area, resolution, brightness and acquisition settings. The suggested line detector is heuristic, and does not reliably identify faint, absent or irregular bands without review. The sums and ratios do not by themselves establish nanoparticle functionalization, analyte concentrations or binding activity. For identical sequential streptavidin capture lines, T+C can be evaluated experimentally as a proxy for cumulative retained signal, while T and T/C provide distinct readouts.
 
 ## Reproducibility and validation
-Run `node test.mjs` to check a synthetic known-pixel example: T=800, C=400, T+C=1200 and T/C=2. This tests deterministic calculation and workbook generation, not analytical performance. The interface contains a clearly labelled artificial demonstration, not experimental data.
+Run `node test.mjs` to check a synthetic known-pixel example: T=800, C=400, T+C=1200 and T/C=2. This tests deterministic calculation and workbook generation, not analytical performance. The illustrated instructions contain schematic images, not experimental data. The synthetic calculation tests remain available.
 
 Before citing analytical performance: compare paired matched ROIs and intensity settings against ImageJ/Fiji; include blanks, weak and saturated signals, different devices and lighting, independent conjugation batches, technical replicates and interoperator ROI placement. Report precision and agreement (e.g. Deming regression and Bland–Altman analysis), calibrated range and limitations. Assess the suitability of all three readouts separately.
 
@@ -32,11 +34,11 @@ Before citing analytical performance: compare paired matched ROIs and intensity 
 Images are decoded and processed locally in browser memory. LFQuant does not transmit uploaded images or measurements to a server. Sessions are not automatically saved across refreshes. Save session downloads an explicit local JSON file containing decoded images encoded as PNG, ROI coordinates and analysis settings; Open session restores it. Session files contain experimental images, so store them securely. Audit JSON files contain filenames, ROI coordinates, settings, and measurements but do not contain the original images. Retain the original source images independently; session PNGs are not byte-identical copies of the input files. Do not mix synthetic and experimental samples under the same group in a formal analysis.
 
 ## Citation and release
-See `CITATION.cff` and `.zenodo.json` for proposed citation metadata. Confirm software contributors and rights before a formal archival release, and replace the DOI field only after a real DOI is issued. Suggested release tag: `v0.1.3`.
+See `CITATION.cff` and `.zenodo.json` for proposed citation metadata. Confirm software contributors and rights before a formal archival release, and replace the DOI field only after a real DOI is issued. Suggested release tag: `v0.1.5`.
 
 Research use only; not for diagnostic or clinical decisions.
 
-## Analysis and export for GraphPad Prism (v0.1.3)
+## Analysis and export for GraphPad Prism (v0.1.5)
 Assign the same sample/group name and unit to all strips in an experimental series, with the nominal concentration and the replicate identifier set for each strip. Select a series and the signal T, C, T+C or T/C. Synthetic and experimental images are handled separately by this exporter.
 
 * **Column table (.txt):** tab-delimited, one concentration per column, individual replicate values in rows. Import into a Prism Column data table for bar/individual-value graphs and sample SD.
